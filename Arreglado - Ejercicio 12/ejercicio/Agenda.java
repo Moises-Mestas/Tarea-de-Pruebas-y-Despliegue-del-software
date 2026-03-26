@@ -1,9 +1,15 @@
-package AgendaContactos;
+package ejercicio;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class Agenda {
+    
+    private static final Logger logger = Logger.getLogger(Agenda.class.getName());
+    
     private ArrayList<Contacto> listaContactos;
 
     public Agenda() {
@@ -13,7 +19,8 @@ public class Agenda {
     // 1. Agregar contacto
     public void agregarContacto(Contacto c) {
         listaContactos.add(c);
-        System.out.println("Contacto agregado: " + c.getNombre());
+        // SOLUCIÓN S2629: Usamos {0} como parámetro en lugar de concatenar con "+"
+        logger.log(Level.INFO, "Contacto agregado: {0}", c.getNombre());
     }
 
     // 2. Buscar por nombre
@@ -39,31 +46,36 @@ public class Agenda {
 
     // 4. Ordenar alfabéticamente
     public void ordenarAlfabeticamente() {
-        Collections.sort(listaContactos); // Utiliza el compareTo que definimos en Contacto
-        System.out.println("Agenda ordenada alfabéticamente.");
+        Collections.sort(listaContactos); 
+        logger.info("Agenda ordenada alfabéticamente.");
     }
 
-    // 5. Detectar duplicados (asumimos que un duplicado tiene el mismo teléfono)
+    // 5. Detectar duplicados 
     public void detectarDuplicados() {
-        System.out.println("Buscando duplicados (por número de teléfono)...");
+        logger.info("Buscando duplicados (por número de teléfono)...");
         boolean hayDuplicados = false;
         for (int i = 0; i < listaContactos.size(); i++) {
             for (int j = i + 1; j < listaContactos.size(); j++) {
                 if (listaContactos.get(i).getTelefono().equals(listaContactos.get(j).getTelefono())) {
-                    System.out.println("¡Duplicado detectado!: " + listaContactos.get(i).getNombre() + " y " + listaContactos.get(j).getNombre());
+                    // SOLUCIÓN S2629: Usamos {0} y {1} para pasar múltiples parámetros
+                    logger.log(Level.INFO, "¡Duplicado detectado!: {0} y {1}", 
+                            new Object[]{listaContactos.get(i).getNombre(), listaContactos.get(j).getNombre()});
                     hayDuplicados = true;
                 }
             }
         }
-        if (!hayDuplicados) System.out.println("No hay contactos duplicados.");
+        if (!hayDuplicados) {
+            logger.info("No hay contactos duplicados.");
+        }
     }
 
-    // 6. Exportar contactos (Simulado imprimiendo un reporte)
+// 6. Exportar contactos 
     public void exportarContactos() {
-        System.out.println("\n--- EXPORTANDO AGENDA ---");
+        logger.info("\n--- EXPORTANDO AGENDA ---");
         for (Contacto c : listaContactos) {
-            System.out.println(c.toString());
+            // SOLUCIÓN S1612: Usamos una referencia de método en lugar de la flecha lambda
+            logger.info(c::toString);
         }
-        System.out.println("-------------------------\n");
+        logger.info("-------------------------\n");
     }
 }

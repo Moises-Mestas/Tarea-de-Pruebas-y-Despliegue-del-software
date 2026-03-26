@@ -1,7 +1,4 @@
-
-package AgendaContactos;
-
-
+package ejercicio12;
 public class Contacto implements Comparable<Contacto> {
     private String nombre;
     private String telefono;
